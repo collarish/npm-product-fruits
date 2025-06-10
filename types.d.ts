@@ -26,7 +26,7 @@ type ProductFruitsObject = {
     safeExec: (callback: ($productFruits: ProductFruitsPushObject) => void) => void;
     api?: any;
     identifyUser?: (user: ProductFruitsUserObject) => void;
-    services: ProductFruitsServices
+    services: ProductFruitsServices;
 };
 
 type ProductFruitsPushObject = Array<any> & {
@@ -76,5 +76,5 @@ export {
     ProductFruitsObject, 
     ProductFruitsInitOptions, 
     ProductFruitsUserObject,
-    ProductFruitsPushObject,
+    ProductFruitsPushObject
 };
