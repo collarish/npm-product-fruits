@@ -7,11 +7,26 @@ declare global {
     }
 }
 
+type ProductFruitsServices = {
+    attachDebugger: () => void;
+    buildNumber: string;
+    destroy: () => void;
+    destroyAsync: () => void;
+    fire: (eventName: string, eventDetail: Object) => void;
+    isLoaded: boolean;
+    refreshAsync: () => void;
+    resetLoggerLevel: () => void;
+    setLoggerLevel: (level: string) => void;
+    updateGlobalConfig: (configKey: string | Symbol, configValue: unknown) => void;
+    usernamesCache: Array<unknown>;
+}
+
 type ProductFruitsObject = {
     init: (workspaceCode: string, language: string, userObject: ProductFruitsUserObject, options?: ProductFruitsInitOptions) => void;
     safeExec: (callback: ($productFruits: ProductFruitsPushObject) => void) => void;
     api?: any;
     identifyUser?: (user: ProductFruitsUserObject) => void;
+    services: ProductFruitsServices
 };
 
 type ProductFruitsPushObject = Array<any> & {
@@ -61,5 +76,5 @@ export {
     ProductFruitsObject, 
     ProductFruitsInitOptions, 
     ProductFruitsUserObject,
-    ProductFruitsPushObject 
+    ProductFruitsPushObject,
 };
